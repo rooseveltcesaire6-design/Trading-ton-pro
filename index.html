@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>TRADING TDN PRO</title>
+<style>
+:root{--bg:#07111f;--panel:#101d2e;--panel2:#14243a;--line:#263951;--muted:#9bb0c8;--text:#f4f8ff;--blue:#58a6ff;--green:#20c997;--red:#ff6577;--amber:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#07111f,#0b1728 55%,#101d31);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#06b6d4);display:grid;place-items:center;font-weight:900;font-size:20px}.brand h1{font-size:19px;margin:0;letter-spacing:.7px}.brand small{color:var(--muted)}
+.status{border:1px solid #725b2b;background:#302712;color:#ffdb83;padding:8px 12px;border-radius:30px;font-size:12px}
+.grid{display:grid;grid-template-columns:1.4fr .9fr;gap:15px}.panel{background:rgba(16,29,46,.96);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 12px 35px #0003}
+h2{font-size:16px;margin:0 0 13px}.muted{color:var(--muted)}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}select,button{width:100%;border:1px solid var(--line);border-radius:10px;background:#0a1626;color:var(--text);padding:12px;font-size:14px}
+button{background:#1d5fd0;border:0;font-weight:700;cursor:pointer;margin-top:10px}button:active{transform:scale(.99)}
+.signal{margin-top:14px;border-radius:14px;padding:18px;background:#1b2a3c;border:1px solid #3b526e;text-align:center}
+.signal strong{font-size:30px;letter-spacing:1px;display:block}.signal small{color:var(--muted)}
+.signal.wait strong{color:var(--amber)}
+.indicators{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.ind{background:#0b1828;border:1px solid var(--line);border-radius:11px;padding:11px}.ind b{display:block;font-size:13px}.ind span{font-size:12px;color:var(--muted)}
+.chart{height:410px;overflow:hidden;border-radius:12px;background:#0b1726}.chart iframe{width:100%;height:100%;border:0}
+.note{font-size:12px;line-height:1.5;color:var(--muted);margin-top:12px}
+.history{width:100%;border-collapse:collapse;font-size:13px}.history td,.history th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}.history th{color:var(--muted);font-weight:500}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.chart{height:350px}}
+@media(max-width:420px){.wrap{padding:12px}.controls{grid-template-columns:1fr}.brand h1{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">TDN</div><div><h1>TRADING TDN PRO</h1><small>Dashboard analiz BUY / SELL</small></div></div>
+  <div class="status" id="feedStatus">● DONE AN DIRÈK: PA KONEKTE</div>
+</header>
+
+<div class="grid">
+<section class="panel">
+  <h2>Grafik mache</h2>
+  <div class="controls">
+    <div><label for="market">Chwazi mache</label>
+      <select id="market">
+        <option value="FX:EURUSD">EUR/USD</option><option value="FX:GBPUSD">GBP/USD</option>
+        <option value="FX:USDJPY">USD/JPY</option><option value="FX:AUDUSD">AUD/USD</option>
+        <option value="FX:USDCAD">USD/CAD</option><option value="FX:USDCHF">USD/CHF</option>
+        <option value="BITSTAMP:BTCUSD">BTC/USD</option><option value="BITSTAMP:ETHUSD">ETH/USD</option>
+        <option value="NASDAQ:AAPL">Apple (AAPL)</option><option value="NASDAQ:TSLA">Tesla (TSLA)</option>
+      </select>
+    </div>
+    <div><label for="tf">Timeframe</label>
+      <select id="tf"><option value="1">1 minit</option><option value="5">5 minit</option><option value="15">15 minit</option><option value="60">1 èdtan</option></select>
+    </div>
+  </div>
+  <div class="chart" id="chart">
+    <iframe id="tvframe" title="Grafik TradingView" src="https://www.tradingview.com/widgetembed/?frameElementId=tdn_chart&symbol=FX%3AEURUSD&interval=1&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=0b1726&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&studies=%5B%5D&locale=fr" allowfullscreen></iframe>
+  </div>
+  <p class="note">Grafik sa a soti nan TradingView. Li pa vle di sit la deja resevwa done dirèk nan Pocket Option. Gen kèk byen OTC oswa byen espesifik Pocket Option ki ka pa disponib sou TradingView.</p>
+</section>
+
+<aside class="panel">
+  <h2>Dènye analiz</h2>
+  <div class="signal wait"><strong id="signalText">WAIT</strong><small id="signalSub">Ap tann yon sous done verifye</small></div>
+  <div class="indicators">
+    <div class="ind"><b>EMA 9 / 21</b><span>Ap tann done</span></div>
+    <div class="ind"><b>RSI 14</b><span>Ap tann done</span></div>
+    <div class="ind"><b>MACD</b><span>Ap tann done</span></div>
+    <div class="ind"><b>Bollinger</b><span>Ap tann done</span></div>
+  </div>
+  <p class="note">Pa gen siyal BUY oswa SELL ki pwodui kounye a. Nou pap envante siyal san done pri reyèl ak verifikasyon endikatè yo.</p>
+</aside>
+
+<section class="panel">
+  <h2>Istwa siyal yo</h2>
+  <table class="history"><thead><tr><th>Lè</th><th>Mache</th><th>Siyal</th><th>Estati</th></tr></thead>
+  <tbody id="history"><tr><td colspan="4" class="muted">Pa gen siyal verifye pou kounye a.</td></tr></tbody></table>
+</section>
+<section class="panel">
+  <h2>Konfigirasyon estrateji</h2>
+  <div class="indicators">
+    <div class="ind"><b>EMA 9 + EMA 21</b><span>Detekte tandans</span></div>
+    <div class="ind"><b>RSI 14</b><span>Mezire momantòm</span></div>
+    <div class="ind"><b>MACD 12/26/9</b><span>Konfimasyon momantòm</span></div>
+    <div class="ind"><b>Bollinger 20/2</b><span>Volatilite</span></div>
+    <div class="ind"><b>Support / Resistance</b><span>Zòn pri</span></div>
+    <div class="ind"><b>Candlestick</b><span>Konfimasyon modèl</span></div>
+  </div>
+  <p class="note">Konfigirasyon sa yo se plan analiz la. Motè siyal la poko aktive, paske li bezwen yon sous done mache an dirèk ki otorize epi yon backend sekirize.</p>
+</section>
+</div>
+<div class="footer">TRADING TDN PRO · Zouti analiz, pa konsèy finansye. Pa gen garanti pwofi. Teste sou Demo anvan ou riske lajan.</div>
+</div>
+<script>
+const market=document.getElementById('market'), tf=document.getElementById('tf'), frame=document.getElementById('tvframe');
+function updateChart(){
+ const symbol=encodeURIComponent(market.value), interval=encodeURIComponent(tf.value);
+ frame.src=`https://www.tradingview.com/widgetembed/?frameElementId=tdn_chart&symbol=${symbol}&interval=${interval}&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=0b1726&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&studies=%5B%5D&locale=fr`;
+}
+market.addEventListener('change',updateChart);tf.addEventListener('change',updateChart);
+</script>
+</body></html>
